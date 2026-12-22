@@ -1,0 +1,1 @@
+Piezas vectoriales «cburnett» (Colin M.L. Burnett, CC BY-SA 3.0 / GPLv3) y sonidos estándar de tablero (`Move.mp3`, `Capture.mp3`, `GenericNotify.mp3`, `Error.mp3`) tomados de lichess-org/lila (https://github.com/lichess-org/lila).

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aperturas</title>
+<meta name="description" content="Entrenador de aperturas de ajedrez con repaso espaciado">
+<meta name="theme-color" content="#1f1d1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aperturas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="stylesheet" href="estilo.css?v=0ddc1620a3">
+</head>
+<body>
+<header class="barra-superior">
+  <nav class="nav-principal"><a class="nav-item" href="#entrenar">Aperturas</a></nav>
+  <button id="btn-sonido" class="btn-icono" type="button" title="Activar o silenciar el sonido">🔊</button>
+</header>
+
+<div id="barra-partida" class="barra-partida oculto">
+  <div class="partida-titulo">
+    <span id="titulo-partida"></span>
+    <span id="meta-partida" class="meta-partida"></span>
+  </div>
+  <nav class="pestanas" role="tablist">
+    <button id="tab-momentos" class="pestana activa" type="button">Repaso</button>
+    <button id="tab-partida" class="pestana" type="button">Partida completa</button>
+  </nav>
+  <div class="partida-acciones">
+    <span id="aviso-analisis" class="aviso-analisis oculto"><span class="pulso"></span><span id="aviso-analisis-txt">Analizando…</span></span>
+    <button id="btn-copiar-pgn" class="btn-icono" type="button" title="Copiar la partida entera para pegarla en Lichess u otro lado">Copiar PGN</button>
+    <a id="link-lichess" class="btn-icono" href="https://lichess.org/analysis" target="_blank" rel="noopener" title="Abrir lo que ves en el tablero de análisis de Lichess, con la partida cargada">Analizar en Lichess ↗</a>
+    <a id="link-video" class="btn-icono oculto" href="#" target="_blank" rel="noopener" title="El video de la pestaña de Lichess durante toda la partida (lo graba la extensión)">Ver el video ↗</a>
+  </div>
+</div>
+
+<main id="pagina" class="pagina"></main>
+
+<div id="espacio" class="espacio oculto">
+  <section class="panel-tablero">
+    <div class="fila-jugadores fila-arriba">
+      <span id="jugador-arriba" class="nombre-jugador"></span>
+      <span id="reloj-arriba" class="reloj-jugador"></span>
+    </div>
+
+    <div class="bloque-tablero">
+      <div class="barra-eval" title="Ventaja estimada por Stockfish">
+        <div id="eval-relleno" class="eval-relleno" style="height:50%"></div>
+        <span id="eval-valor" class="eval-valor">0.0</span>
+      </div>
+
+      <div id="marco-tablero" class="marco-tablero">
+        <div id="tablero" class="tablero"></div>
+        <svg id="capa-flechas" class="capa-flechas" viewBox="0 0 800 800" aria-hidden="true">
+          <defs>
+            <marker id="punta-verde" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto">
+              <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="rgba(21, 136, 36, 0.85)" />
+            </marker>
+            <marker id="punta-roja" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto">
+              <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="rgba(214, 54, 54, 0.88)" />
+            </marker>
+            <marker id="punta-azul" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto">
+              <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="rgba(56, 147, 232, 0.84)" />
+            </marker>
+          </defs>
+          <g id="grupo-flechas"></g>
+          <g id="grupo-dibujos"></g>
+        </svg>
+        <div id="selector-promo" class="selector-promo oculto"></div>
+      </div>
+    </div>
+
+    <div class="fila-jugadores fila-abajo">
+      <span id="jugador-abajo" class="nombre-jugador"></span>
+      <span id="reloj-abajo" class="reloj-jugador"></span>
+    </div>
+
+    <div class="controles-tablero">
+      <div class="grupo-nav">
+        <button id="btn-inicio" type="button" title="Inicio (↑)">⏮</button>
+        <button id="btn-ant" type="button" title="Anterior (←)">←</button>
+        <button id="btn-sig" type="button" title="Siguiente (→)">→</button>
+        <button id="btn-fin" type="button" title="Final (↓)">⏭</button>
+        <button id="btn-girar" type="button" title="Girar tablero (F)">⇅</button>
+      </div>
+      <div id="estado-exploracion" class="estado-exploracion oculto">
+        <span id="texto-exploracion">Explorando variante</span>
+        <button id="btn-volver-base" class="btn-chico" type="button">Volver</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel-derecho">
+    <div id="vista-momentos" class="vista-panel"></div>
+    <div id="vista-partida" class="vista-panel oculto"></div>
+    <div id="vista-practica" class="vista-panel oculto"></div>
+  </aside>
+</div>
+
+<audio id="reproductor-voz" preload="metadata"></audio>
+<script src="codigo.js?v=0ddc1620a3"></script>
+</body>
+</html>
