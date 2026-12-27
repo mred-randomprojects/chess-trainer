@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-180.png">
-<link rel="stylesheet" href="estilo.css?v=01ec144107">
+<link rel="stylesheet" href="estilo.css?v=92ec58cd5f" onerror="this.onerror = null; this.href += '&otra'">
 </head>
 <body>
 <header class="barra-superior">
@@ -90,9 +90,15 @@
   </aside>
 </div>
 
-<footer id="version" class="version">59218b5 · 27/12 14:17</footer>
+<footer id="version" class="version">a5761ca · 27/12 14:47</footer>
 
 <audio id="reproductor-voz" preload="metadata"></audio>
-<script src="codigo.js?v=01ec144107"></script>
+<script>
+function otraVez(s, n = 1) {
+  if (n > 3) { document.getElementById("pagina").innerHTML = '<p>No se pudo bajar la página. <button type="button" onclick="location.reload()">Probar de nuevo</button></p>'; return; }
+  setTimeout(() => { const o = document.createElement("script"); o.src = s.src; o.onerror = () => otraVez(o, n + 1); document.body.append(o); }, 500 * n);
+}
+</script>
+<script src="codigo.js?v=92ec58cd5f" onerror="otraVez(this)"></script>
 </body>
 </html>
