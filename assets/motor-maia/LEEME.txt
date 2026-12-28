@@ -1,0 +1,5 @@
+Maia-3 23M (CSSLab, Universidad de Toronto) para el navegador: qué jugaría una persona de cierto rating.
+Modelo original: https://huggingface.co/UofTCSSLab/Maia3-23M (maia3-23m.pt, revisión 51a0145a). Código original: https://github.com/CSSLab/maia3
+Cambios: los pesos pasados a 8 bits por fila (maia3-23m-8bits.bin), y la cuenta reescrita en C (maia.c, compilado en maia.wasm) y JavaScript (maia.js).
+Licencia: GNU Affero General Public License, versión 3 (LICENCIA-AGPL3.txt), la del repositorio original, al que remite la ficha del modelo.
+Compilar: clang --target=wasm32 -O3 -msimd128 -ffast-math -fno-builtin -nostdlib -Wl,--no-entry -Wl,--allow-undefined -Wl,-z,stack-size=65536 maia.c -o maia.wasm
