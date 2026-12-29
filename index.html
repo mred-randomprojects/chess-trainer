@@ -13,8 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-180.png">
-<link rel="stylesheet" href="estilo.css?v=4817d3eca8" onerror="this.onerror = null; this.href += '&otra'">
-</head>
+<link rel="stylesheet" href="estilo.css?v=43e65c877c" onerror="this.onerror = null; this.href += '&otra'"></head>
 <body>
 <header class="barra-superior">
   <nav class="nav-principal"><a class="nav-item" href="#entrenar">Aperturas</a></nav><div id="mv-quien" class="mv-quien"></div>
@@ -47,21 +46,7 @@
       <span id="reloj-arriba" class="reloj-jugador"></span>
     </div>
 
-    <div class="bloque-tablero">
-      <div class="barra-eval" title="Ventaja estimada por Stockfish">
-        <div id="eval-relleno" class="eval-relleno" style="height:50%"></div>
-        <span id="eval-valor" class="eval-valor">0.0</span>
-      </div>
-
-      <div id="marco-tablero" class="marco-tablero">
-        <div id="tablero" class="tablero"></div>
-        <svg id="capa-flechas" class="capa-flechas" viewBox="0 0 800 800" aria-hidden="true">
-          <g id="grupo-flechas"></g>
-          <g id="grupo-dibujos"></g>
-        </svg>
-        <div id="selector-promo" class="selector-promo oculto"></div>
-      </div>
-    </div>
+    <div class="bloque-tablero"></div>
 
     <div class="fila-jugadores fila-abajo">
       <span id="jugador-abajo" class="nombre-jugador"></span>
@@ -90,7 +75,7 @@
   </aside>
 </div>
 
-<footer id="version" class="version">2994adf · 29/12 11:43</footer>
+<footer id="version" class="version">496691b · 29/12 11:52</footer>
 
 <audio id="reproductor-voz" preload="metadata"></audio>
 <script>
@@ -99,6 +84,6 @@ function otraVez(s, n = 1) {
   setTimeout(() => { const o = document.createElement("script"); o.src = s.src; o.onerror = () => otraVez(o, n + 1); document.body.append(o); }, 500 * n);
 }
 </script>
-<script src="codigo.js?v=4817d3eca8" onerror="otraVez(this)"></script>
+<script src="codigo.js?v=43e65c877c" onerror="otraVez(this)"></script>
 </body>
 </html>
