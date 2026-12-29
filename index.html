@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-180.png">
-<link rel="stylesheet" href="estilo.css?v=4097a1b05f" onerror="this.onerror = null; this.href += '&otra'">
+<link rel="stylesheet" href="estilo.css?v=4a273e6ab6" onerror="this.onerror = null; this.href += '&otra'">
 </head>
 <body>
 <header class="barra-superior">
@@ -90,7 +90,7 @@
   </aside>
 </div>
 
-<footer id="version" class="version">b44696a · 29/12 11:14</footer>
+<footer id="version" class="version">4bf0b7d · 29/12 11:14</footer>
 
 <audio id="reproductor-voz" preload="metadata"></audio>
 <script>
@@ -99,6 +99,6 @@ function otraVez(s, n = 1) {
   setTimeout(() => { const o = document.createElement("script"); o.src = s.src; o.onerror = () => otraVez(o, n + 1); document.body.append(o); }, 500 * n);
 }
 </script>
-<script src="codigo.js?v=4097a1b05f" onerror="otraVez(this)"></script>
+<script src="codigo.js?v=4a273e6ab6" onerror="otraVez(this)"></script>
 </body>
 </html>
